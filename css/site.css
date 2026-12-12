@@ -2964,3 +2964,47 @@ ul {
     padding-bottom: calc(110px + 70px);
   }
 }
+
+/* About panel: Asha as a portrait card so the whole face and shoulders show */
+#np-about {
+  grid-template-columns: 1fr auto;
+}
+#np-about .np-fig {
+  width: 242px;
+  height: 310px;
+  max-height: none;
+  justify-self: end;
+  margin-right: clamp(0px, 2vw, 24px);
+}
+#np-about .np-fig img {
+  object-position: 50% 10%;
+}
+#np-about .np-fig figcaption {
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+/* Our location card: photo behind the address, lighter at the top */
+.loc-card .loc-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+.loc-card::after {
+  display: block;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 16, 48, 0.05) 0%,
+    rgba(28, 16, 48, 0.4) 34%,
+    rgba(28, 16, 48, 0.9) 60%,
+    rgba(28, 16, 48, 0.95) 100%
+  );
+}
