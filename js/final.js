@@ -77,4 +77,15 @@
       btn.setAttribute("aria-expanded", on ? "true" : "false");
     });
   });
+
+  $$("[data-tabs]").forEach(function (root) {
+    var btns = $$("[data-tab]", root), items = $$(".ao-tags li", root);
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-tab");
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        items.forEach(function (li) { li.hidden = k !== "all" && li.getAttribute("data-g") !== k; });
+      });
+    });
+  });
 })();
