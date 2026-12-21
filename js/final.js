@@ -11,9 +11,7 @@
       pause = root.querySelector("[data-pause]"),
       interval = parseInt(root.getAttribute("data-interval"), 10) || 3000,
       i = 0,
-      timer = null,
-      paused = !!reduce,
-      visible = true;
+      paused = !!reduce;
     function show(n) {
       i = (n + imgs.length) % imgs.length;
       imgs.forEach(function (im, k) {
@@ -24,44 +22,44 @@
         else d.removeAttribute("aria-current");
       });
     }
-    function stop() {
-      clearInterval(timer);
-      timer = null;
-    }
-    function start() {
-      stop();
-      if (paused || !visible || imgs.length < 2) return;
-      timer = setInterval(function () {
-        show(i + 1);
-      }, interval);
+    function hold(on) {
+      root.classList.toggle("is-hold", on);
     }
     function setPaused(p) {
       paused = p;
       root.classList.toggle("is-paused", p);
       if (pause) pause.setAttribute("aria-label", p ? "Play photo rotation" : "Pause photo rotation");
-      if (p) stop();
-      else start();
     }
+    root.style.setProperty("--fcar-int", interval + "ms");
+    /* the progress fill on the active dot drives the timing, so pause and hover stay in sync */
+    root.addEventListener("animationend", function (e) {
+      if (e.animationName === "fcar-fill" && !paused && imgs.length > 1) show(i + 1);
+    });
     dots.forEach(function (d, k) {
       d.addEventListener("click", function () {
         show(k);
-        start();
       });
     });
     if (pause)
       pause.addEventListener("click", function () {
         setPaused(!paused);
       });
-    root.addEventListener("mouseenter", stop);
-    root.addEventListener("mouseleave", start);
-    root.addEventListener("focusin", stop);
-    root.addEventListener("focusout", start);
+    root.addEventListener("mouseenter", function () { hold(true); });
+    root.addEventListener("mouseleave", function () { hold(false); });
+    root.addEventListener("focusin", function () { hold(true); });
+    root.addEventListener("focusout", function () { hold(false); });
+    var tx = null;
+    root.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener("touchend", function (e) {
+      if (tx === null) return;
+      var dx = e.changedTouches[0].clientX - tx;
+      tx = null;
+      if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+    });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) {
         es.forEach(function (e) {
-          visible = e.isIntersecting;
-          if (visible) start();
-          else stop();
+          hold(!e.isIntersecting);
         });
       }).observe(root);
     }

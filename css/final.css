@@ -942,3 +942,311 @@ body.ph-C .ph-plain .ph-frame::before {
 @media (max-width: 640px) { .ao-cols { grid-template-columns: 1fr; } .ao-index { columns: 1; } }
 .ao-chips { justify-content: flex-start; }
 .ao-chips .chip[aria-pressed="true"] { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+/* ===== round 3 (21 Dec): carousel controls, flat cards, form ===== */
+:root {
+  --mo-fast: 180ms;
+  --mo-base: 300ms;
+  --mo-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --card-grey: #fafafa;
+}
+
+/* carousel: small centred control pill, progress fills the active dot */
+.fcar-bar {
+  left: 0;
+  right: 0;
+  top: auto;
+  bottom: 14px;
+  justify-content: center;
+  gap: 6px;
+  pointer-events: none;
+}
+.fcar-bar > * {
+  pointer-events: auto;
+}
+.fcar-pause {
+  width: 30px;
+  height: 30px;
+  background: rgba(28, 16, 48, 0.82);
+  transition: transform var(--mo-fast) var(--mo-out), background var(--mo-fast) var(--mo-out);
+}
+.fcar-pause:hover {
+  background: var(--purple);
+}
+.fcar-pause:active {
+  transform: scale(0.94);
+}
+.fcar-ic {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform var(--mo-base) var(--mo-out);
+}
+.fcar.is-paused .fcar-ic {
+  width: 10px;
+  height: 11px;
+  border-radius: 0;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.fcar-dots {
+  margin-left: 0;
+  height: 30px;
+  align-items: center;
+  gap: 0;
+  padding: 0 6px;
+  background: rgba(28, 16, 48, 0.82);
+}
+.fcar-dots button {
+  width: 22px;
+  height: 30px;
+  transition: width var(--mo-base) var(--mo-out);
+}
+.fcar-dots button[aria-current="true"] {
+  width: 38px;
+}
+.fcar-dots button::after {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.6);
+  transition: width var(--mo-base) var(--mo-out), margin var(--mo-base) var(--mo-out), background var(--mo-fast) var(--mo-out);
+}
+.fcar-dots button:hover::after {
+  background: #fff;
+}
+.fcar-dots button[aria-current="true"]::after {
+  width: 26px;
+  margin-left: -13px;
+  background: rgba(255, 255, 255, 0.32);
+}
+.fcar-dots button::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 6px;
+  margin: -3px 0 0 -13px;
+  border-radius: 999px;
+  background: #fff;
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+}
+.fcar-dots button[aria-current="true"]::before {
+  opacity: 1;
+  animation: fcar-fill var(--fcar-int, 3000ms) linear forwards;
+}
+.fcar.is-paused .fcar-dots button[aria-current="true"]::before,
+.fcar.is-hold .fcar-dots button[aria-current="true"]::before {
+  animation-play-state: paused;
+}
+@keyframes fcar-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fcar-dots button[aria-current="true"]::before {
+    animation: none;
+    transform: scaleX(1);
+  }
+  .fcar-stage img {
+    transition: none;
+  }
+}
+/* homepage: pill sits centred just above the overlapping card */
+.fcar-join .fcar-bar {
+  top: auto;
+  left: 0;
+  right: 0;
+  bottom: 204px;
+}
+@media (max-width: 820px) {
+  .fcar-join .fcar-bar {
+    bottom: 104px;
+  }
+}
+
+/* project cards: neutral grey, hairline border, purple on hover, no float */
+.pcard,
+.sec.white .pcard {
+  background: var(--card-grey);
+  border: 1px solid var(--line);
+  transition: background var(--mo-base) var(--mo-out), border-color var(--mo-base) var(--mo-out), color var(--mo-base) var(--mo-out);
+}
+.pcard-desc {
+  transition: color var(--mo-base) var(--mo-out);
+}
+.role-tag {
+  transition: background var(--mo-base) var(--mo-out), color var(--mo-base) var(--mo-out);
+}
+.pcard-arrow {
+  width: 52px;
+  height: 52px;
+  transition: background var(--mo-base) var(--mo-out), color var(--mo-base) var(--mo-out);
+}
+.pcard-arrow svg {
+  transition: transform var(--mo-base) var(--mo-out);
+}
+.pcard:hover,
+.pcard:focus-visible {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+  transform: none;
+  box-shadow: none;
+}
+.pcard:hover .pcard-desc,
+.pcard:focus-visible .pcard-desc {
+  color: rgba(255, 255, 255, 0.9);
+}
+.pcard:hover .role-tag,
+.pcard:focus-visible .role-tag {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.pcard:hover .pcard-arrow,
+.pcard:focus-visible .pcard-arrow {
+  background: #fff;
+  color: var(--purple);
+  transform: none;
+}
+.pcard:hover .pcard-arrow svg,
+.pcard:focus-visible .pcard-arrow svg {
+  transform: rotate(-45deg);
+}
+.pcard:hover .pcard-chip,
+.pcard:focus-visible .pcard-chip {
+  transform: none;
+  background: rgba(28, 16, 48, 0.78);
+}
+.pcard:hover .pcard-img img,
+.pcard:focus-visible .pcard-img img {
+  transform: scale(1.03);
+}
+@media (hover: hover) {
+  .pcard:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .ncard:hover,
+  .ab-val:hover,
+  a.na-link:hover,
+  .ag-grid li:hover,
+  .badge:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+.ctm-card.is-active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* team: no hint line under the portrait */
+.flip-hint {
+  display: none;
+}
+
+/* let's connect: grey card, hairline borders */
+.cn .form {
+  background: var(--card-grey);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.cn .form input[type="text"],
+.cn .form input[type="email"],
+.cn .form input[type="tel"],
+.cn .form select,
+.cn .form textarea {
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.cn .form input:hover,
+.cn .form select:hover,
+.cn .form textarea:hover {
+  border-color: var(--lilac);
+}
+.cn .form input:focus-visible,
+.cn .form select:focus-visible,
+.cn .form textarea:focus-visible {
+  border-color: var(--purple);
+}
+.cn-card {
+  border: 1px solid var(--line);
+}
+.pcard-title {
+  transition: color var(--mo-base) var(--mo-out);
+}
+.pcard:hover .pcard-title,
+.pcard:focus-visible .pcard-title {
+  color: #fff;
+}
+.sec.white .pcard:hover,
+.sec.white .pcard:focus-visible {
+  background: var(--purple);
+  border-color: var(--purple);
+}
+
+/* benefits: centred white cards with a check mark */
+.or-ben {
+  max-width: 1100px;
+  text-align: center;
+}
+.or-ben h2 {
+  margin-bottom: 28px;
+}
+.or-ben-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+.or-ben-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 0 1 auto;
+  max-width: 340px;
+  padding: 16px 24px 16px 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.or-ben-list li::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--lilac-100)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23742C84' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / 15px no-repeat;
+}
+/* smaller control pill on the Life at Synnov carousels */
+.fcar-life .fcar-pause,
+.fcar-life .fcar-dots {
+  height: 28px;
+}
+.fcar-life .fcar-pause {
+  width: 28px;
+}
+.fcar-life .fcar-dots button {
+  width: 18px;
+  height: 28px;
+}
+.fcar-life .fcar-dots button[aria-current="true"] {
+  width: 32px;
+}
+.fcar-life .fcar-dots button[aria-current="true"]::after,
+.fcar-life .fcar-dots button[aria-current="true"]::before {
+  width: 22px;
+  margin-left: -11px;
+}
