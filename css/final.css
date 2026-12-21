@@ -1094,25 +1094,25 @@ body.ph-C .ph-plain .ph-frame::before {
 }
 .pcard:hover,
 .pcard:focus-visible {
-  background: var(--purple);
-  border-color: var(--purple);
-  color: #fff;
+  background: var(--lilac-100);
+  border-color: var(--lilac);
+  color: var(--ink);
   transform: none;
   box-shadow: none;
 }
 .pcard:hover .pcard-desc,
 .pcard:focus-visible .pcard-desc {
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--slate);
 }
 .pcard:hover .role-tag,
 .pcard:focus-visible .role-tag {
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
+  background: #fff;
+  color: var(--purple-deep);
 }
 .pcard:hover .pcard-arrow,
 .pcard:focus-visible .pcard-arrow {
-  background: #fff;
-  color: var(--purple);
+  background: var(--purple);
+  color: #fff;
   transform: none;
 }
 .pcard:hover .pcard-arrow svg,
@@ -1184,12 +1184,12 @@ body.ph-C .ph-plain .ph-frame::before {
 }
 .pcard:hover .pcard-title,
 .pcard:focus-visible .pcard-title {
-  color: #fff;
+  color: var(--ink);
 }
 .sec.white .pcard:hover,
 .sec.white .pcard:focus-visible {
-  background: var(--purple);
-  border-color: var(--purple);
+  background: var(--lilac-100);
+  border-color: var(--lilac);
 }
 
 /* benefits: centred white cards with a check mark */
