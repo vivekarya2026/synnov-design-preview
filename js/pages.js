@@ -10,12 +10,12 @@
     return Array.prototype.slice.call((c || document).querySelectorAll(s));
   };
 
-  /* ---------- projects: filter, search and pages (10 per page, newest first) ---------- */
+  /* ---------- projects: filter, search and pages (12 per page, newest first) ---------- */
   function projects() {
     var bar = $("[data-filter-bar]"),
       grid = $("[data-grid]");
     if (!bar || !grid) return;
-    var PER = 10;
+    var PER = 12;
     var cards = $$(".pcard", grid),
       btns = $$("[data-filter]", bar),
       search = $("[data-search]", bar),

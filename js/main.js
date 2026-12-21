@@ -24,6 +24,20 @@
     });
     function show(key) {
       if (window.innerWidth <= 1100) return;
+      if (!key) {
+        clearTimeout(closeT);
+        current = null;
+        nav.classList.remove("open");
+        items.forEach(function (b) {
+          b.setAttribute("aria-expanded", "false");
+        });
+        panels.forEach(function (p) {
+          p.classList.remove("on");
+          p.setAttribute("aria-hidden", "true");
+          p.inert = true;
+        });
+        return;
+      }
       clearTimeout(closeT);
       current = key;
       items.forEach(function (b) {
@@ -595,9 +609,9 @@
       );
     }
     /* join the team */
-    if ($(".join-photo img"))
+    if ($(".join-photo:not(.fcar-wrap) img"))
       gsap.fromTo(
-        ".join-photo img",
+        ".join-photo:not(.fcar-wrap) img",
         { scale: 1.14 },
         {
           scale: 1,
