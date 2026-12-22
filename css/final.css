@@ -1255,3 +1255,16 @@ body.ph-C .ph-plain .ph-frame::before {
 picture {
   display: contents;
 }
+
+/* certifications: no diamond bullets (Amanda's notes, 21 Dec) */
+.ctm-items li {
+  padding-left: 0;
+}
+.ctm-items li::before {
+  display: none;
+}
+
+/* home: the three columns follow the project cards without a heading */
+#expertise {
+  padding-top: clamp(56px, 6vw, 88px);
+}
