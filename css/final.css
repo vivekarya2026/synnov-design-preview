@@ -1268,3 +1268,22 @@ picture {
 #expertise {
   padding-top: clamp(56px, 6vw, 88px);
 }
+
+/* ===== Revision 2 (Synnov notes, 23 Dec 2026) ===== */
+/* less space between the purple header and the content */
+body.ph-C .ph + .sec, body.ph-C .ph + * > .sec:first-child, body.ph-C .ph + .sec.lap { padding-top: clamp(32px, 3.4vw, 48px); }
+/* bigger breadcrumb */
+body.ph-C .crumb ol { font-size: 16px; }
+/* slower navigation */
+.nav { transition: transform 0.9s var(--ease); }
+.nav-panel { transition: grid-template-rows 0.9s var(--ease); }
+.nav:not(.open) .nav-panel { transition: grid-template-rows 0.9s var(--ease), visibility 0s 0.9s; }
+.nav-link .chev { transition: transform 0.55s var(--ease); }
+/* Culture & Careers: tighter */
+body[data-page="culture-careers"] .pg-stack > .sec { padding-top: 72px; padding-bottom: 72px; }
+body[data-page="culture-careers"] .pg-stack > .sec:first-child { padding-top: clamp(32px, 3.4vw, 48px); padding-bottom: 80px; }
+body[data-page="culture-careers"] .pg-stack > .sec:last-child { padding-bottom: 112px; }
+/* smaller project photos */
+.pj-detail .pj-gallery.pj-n1 { max-width: 640px; }
+.pj-detail .pj-gallery.pj-n1 img { aspect-ratio: 3/2; }
+.pj-detail .pj-gallery.pj-n2 { max-width: 920px; }

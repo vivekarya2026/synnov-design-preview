@@ -52,7 +52,7 @@
           gsap.fromTo(
             $$(".np-links a", p),
             { y: 18, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.5, stagger: 0.05, ease: "power3.out", overwrite: true },
+            { y: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: "power3.out", overwrite: true },
           );
       });
       nav.classList.add("open");
@@ -64,7 +64,7 @@
         items.forEach(function (b) {
           b.setAttribute("aria-expanded", "false");
         });
-      }, 140);
+      }, 260);
     }
     items.forEach(function (b) {
       var key = b.getAttribute("data-panel");
