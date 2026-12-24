@@ -1287,3 +1287,10 @@ body[data-page="culture-careers"] .pg-stack > .sec:last-child { padding-bottom: 
 .pj-detail .pj-gallery.pj-n1 { max-width: 640px; }
 .pj-detail .pj-gallery.pj-n1 img { aspect-ratio: 3/2; }
 .pj-detail .pj-gallery.pj-n2 { max-width: 920px; }
+
+/* home heading on one line at every width */
+#work .head2 .h2 { max-width: none; white-space: nowrap; font-size: clamp(24px, 7.2vw, 60px); }
+
+/* project card: arrow sits on the photo, so the card has no empty footer row */
+.pcard-img .pcard-arrow { position: absolute; z-index: 3; right: 12px; bottom: 12px; width: 42px; height: 42px; background: #fff; box-shadow: 0 4px 14px rgba(28, 16, 48, 0.3); }
+.pcard-img .pcard-arrow svg { width: 18px; height: 18px; }
